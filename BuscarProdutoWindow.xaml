@@ -1,0 +1,99 @@
+﻿<Window x:Class="DrogariaPDV.BuscarProdutoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Consulta de Produtos"
+        Height="500"
+        Width="900"
+        WindowStartupLocation="CenterScreen"
+        PreviewTextInput="Window_PreviewTextInput"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <DockPanel Background="#F4F6F8">
+
+        <!-- Rodapé fixo -->
+        <Border DockPanel.Dock="Bottom"
+                Background="#1E293B"
+                Padding="10">
+            <TextBlock x:Name="FiltroTextBlock"
+                       Text="Digite para buscar por EAN ou descrição"
+                       Foreground="White"
+                       FontSize="14"/>
+        </Border>
+
+        <!-- Conteúdo principal -->
+        <Border Margin="10"
+                Background="White"
+                CornerRadius="6"
+                Padding="5"
+                BorderBrush="#E5E7EB"
+                BorderThickness="1">
+
+            <DataGrid x:Name="ProdutosGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="None"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      CanUserResizeRows="False"
+                      RowHeight="36"
+                      FontSize="14"
+                      FontFamily="Segoe UI"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      Background="White">
+
+                <!-- Estilo do cabeçalho -->
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#F1F5F9"/>
+                        <Setter Property="Foreground" Value="#0F172A"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Padding" Value="8"/>
+                        <Setter Property="BorderBrush" Value="#E5E7EB"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+
+                <!-- Estilo das linhas -->
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+
+                        <Style.Triggers>
+                            <!-- Hover -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0F2FE"/>
+                            </Trigger>
+
+                            <!-- Selecionado -->
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#38BDF8"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+
+                <!-- Colunas -->
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="EAN"
+                                        Binding="{Binding EAN}"
+                                        Width="140"/>
+
+                    <DataGridTextColumn Header="Descrição"
+                                        Binding="{Binding Descricao}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Preço"
+                                        Binding="{Binding PMC, StringFormat=C}"
+                                        Width="120"/>
+                </DataGrid.Columns>
+
+            </DataGrid>
+        </Border>
+
+    </DockPanel>
+</Window>

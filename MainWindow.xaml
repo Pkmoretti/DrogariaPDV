@@ -1,0 +1,41 @@
+﻿<Window x:Class="DrogariaPDV.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Drogaria PDV"
+        Height="450"
+        Width="800"
+        WindowStartupLocation="CenterScreen"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Grid Background="#FFF7F7F7">
+
+        <!-- Título -->
+        <TextBlock
+        Text="{Binding Titulo}"
+        FontSize="28"
+        FontWeight="SemiBold"
+        Foreground="#FF1F2937"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"/>
+
+        <!-- Rodapé de atalhos -->
+        <Border
+        Background="#FF111827"
+        Height="48"
+        VerticalAlignment="Bottom">
+
+            <StackPanel
+            Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            >
+
+                <TextBlock Foreground="White" FontSize="14" Width="186">
+                <Run FontWeight="Bold">F2</Run>
+                <Run Text=" – Consultar produtos"/>
+                </TextBlock>
+                <TextBlock Foreground="White" FontSize="14" Height="17" Width="180"><Run FontWeight="Bold" Text="F5"/><Run Text=" "/><Run Text=" – Cadastrar produto"/></TextBlock>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
